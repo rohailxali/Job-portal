@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const session = await auth();
@@ -20,7 +22,7 @@ export async function GET() {
     });
 
     return NextResponse.json({ notifications, unreadCount });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to fetch notifications' }, { status: 500 });
   }
 }
@@ -38,7 +40,7 @@ export async function PATCH() {
     });
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to mark notifications read' }, { status: 500 });
   }
 }
