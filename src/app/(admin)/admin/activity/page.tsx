@@ -101,7 +101,7 @@ export default async function AdminActivityPage({ searchParams }: AdminActivityP
                       {log.action.replace(/_/g, ' ')}
                     </span>
                     <span className="text-[10px] px-2 py-0.5 rounded-md border bg-muted/40 text-muted-foreground font-mono">
-                      {log.entityType} · {log.entityId.slice(0, 8)}…
+                      {log.targetType} · {log.targetId.slice(0, 8)}…
                     </span>
                   </div>
                   <p className="text-[11px] text-muted-foreground">
@@ -110,9 +110,9 @@ export default async function AdminActivityPage({ searchParams }: AdminActivityP
                       <span className="text-muted-foreground"> ({log.admin.email})</span>
                     )}
                   </p>
-                  {log.metadata && (
+                  {log.details && (
                     <p className="text-[11px] text-muted-foreground/80 font-mono truncate">
-                      {typeof log.metadata === 'string' ? log.metadata : JSON.stringify(log.metadata).slice(0, 80)}
+                      {typeof log.details === 'string' ? log.details : JSON.stringify(log.details).slice(0, 80)}
                     </p>
                   )}
                 </div>
