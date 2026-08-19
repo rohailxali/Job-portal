@@ -10,9 +10,8 @@ import {
   EMPLOYMENT_TYPES,
   WORKPLACE_TYPES,
   EXPERIENCE_LEVELS,
-  PAKISTAN_CITIES,
 } from '@/lib/constants';
-import { Plus, X, AlertCircle, CheckCircle2, Save, Send } from 'lucide-react';
+import { Plus, X, AlertCircle, Save, Send } from 'lucide-react';
 import type { JobStatus } from '@prisma/client';
 
 interface JobFormProps {

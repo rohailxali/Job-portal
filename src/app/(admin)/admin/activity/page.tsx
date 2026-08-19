@@ -5,9 +5,7 @@ import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { formatDate } from '@/lib/utils';
 import { Pagination } from '@/components/shared/Pagination';
-import { Badge } from '@/components/ui/badge';
 import { Activity, User, Briefcase, Shield, Settings } from 'lucide-react';
-import type { AuditAction } from '@prisma/client';
 
 export const metadata: Metadata = {
   title: 'Audit Activity Log',

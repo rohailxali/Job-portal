@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { LucideIcon, Search, Inbox } from 'lucide-react';
+import { LucideIcon, Inbox } from 'lucide-react';
 
 interface EmptyStateProps {
   icon?: LucideIcon;

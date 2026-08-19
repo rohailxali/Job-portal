@@ -2,7 +2,6 @@
 
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { applicationSchema } from '@/lib/validations';
 import { revalidatePath } from 'next/cache';
 import type { ActionResult } from './auth';
 import type { ApplicationStatus } from '@prisma/client';

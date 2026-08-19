@@ -8,7 +8,7 @@ import { ExperienceSection } from '@/components/candidate/ExperienceSection';
 import { EducationSection } from '@/components/candidate/EducationSection';
 import { ResumeUpload } from '@/components/candidate/ResumeUpload';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { User, Briefcase, GraduationCap, FileText, CheckCircle2 } from 'lucide-react';
+import { User, Briefcase, GraduationCap, FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Candidate Profile & Resume Builder',

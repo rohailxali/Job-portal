@@ -5,14 +5,9 @@ import { redirect } from 'next/navigation';
 import {
   Briefcase,
   Users,
-  CalendarCheck,
   Award,
   PlusCircle,
-  Clock,
-  ArrowRight,
-  TrendingUp,
   ChevronRight,
-  Eye,
   FileText,
 } from 'lucide-react';
 import { auth } from '@/lib/auth';

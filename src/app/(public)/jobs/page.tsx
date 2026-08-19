@@ -6,8 +6,7 @@ import { JobFilters } from '@/components/shared/JobFilters';
 import { Pagination } from '@/components/shared/Pagination';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { auth } from '@/lib/auth';
-import { Search, Briefcase, SlidersHorizontal } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Search } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Browse Jobs & Open Positions',

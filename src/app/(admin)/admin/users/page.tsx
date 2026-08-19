@@ -4,7 +4,6 @@ import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { getUsers } from '@/server/queries/users';
 import { AdminUsersTable } from '@/components/admin/AdminUsersTable';
-import { Users } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'User Management',

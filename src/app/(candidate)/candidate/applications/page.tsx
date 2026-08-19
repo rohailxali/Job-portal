@@ -10,13 +10,9 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { Pagination } from '@/components/shared/Pagination';
 import { ApplicationDetailModal } from '@/components/candidate/ApplicationDetailModal';
 import {
-  FileText,
-  Building2,
   MapPin,
   Calendar,
-  ChevronRight,
   Send,
-  Clock,
   Briefcase,
 } from 'lucide-react';
 import { formatDate, getApplicationStatusLabel } from '@/lib/utils';

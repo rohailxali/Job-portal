@@ -15,7 +15,7 @@ export async function getApplicationsByCandidate(candidateId: string, page = 1) 
             employer: {
               select: { id: true, companyName: true, logoUrl: true, slug: true },
             },
-            category: { select: { name: true, icon: true } },
+            category: { select: { id: true, name: true, icon: true } },
           },
         },
         timeline: {
@@ -75,6 +75,7 @@ export async function getApplicationsByJob(
             id: true,
             name: true,
             email: true,
+            phone: true,
             avatarUrl: true,
             candidateProfile: {
               select: {
@@ -83,8 +84,9 @@ export async function getApplicationsByJob(
                 skills: true,
                 resumeUrl: true,
                 experiences: {
+                  select: { jobTitle: true, company: true },
                   orderBy: { startDate: 'desc' },
-                  take: 1,
+                  take: 2,
                 },
               },
             },
@@ -148,7 +150,7 @@ export async function getSavedJobs(candidateId: string) {
           employer: {
             select: { id: true, companyName: true, logoUrl: true, slug: true },
           },
-          category: { select: { name: true, icon: true } },
+          category: { select: { id: true, name: true, icon: true } },
         },
       },
     },

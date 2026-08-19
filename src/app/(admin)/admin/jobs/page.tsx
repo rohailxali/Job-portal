@@ -4,7 +4,6 @@ import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { AdminJobsTable } from '@/components/admin/AdminJobsTable';
-import { Pagination } from '@/components/shared/Pagination';
 
 export const metadata: Metadata = {
   title: 'Job Moderation',
@@ -34,7 +33,7 @@ export default async function AdminJobsPage({ searchParams }: AdminJobsPageProps
       skip: (page - 1) * perPage,
       take: perPage,
       include: {
-        employer: { select: { companyName: true, isVerified: true } },
+        employer: { select: { companyName: true, status: true } },
         category: { select: { name: true } },
         _count: { select: { applications: true } },
       },

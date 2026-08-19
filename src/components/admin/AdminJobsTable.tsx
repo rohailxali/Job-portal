@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import React, { useTransition } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
@@ -14,9 +14,8 @@ import {
   Archive,
   ShieldCheck,
   Eye,
-  Users,
 } from 'lucide-react';
-import type { JobStatus } from '@prisma/client';
+import type { JobStatus, EmployerStatus } from '@prisma/client';
 
 interface AdminJob {
   id: string;
@@ -25,7 +24,7 @@ interface AdminJob {
   status: JobStatus;
   createdAt: Date;
   slug: string;
-  employer: { companyName: string; isVerified: boolean };
+  employer: { companyName: string; status: EmployerStatus };
   category: { name: string } | null;
   _count: { applications: number };
 }
@@ -58,7 +57,7 @@ export function AdminJobsTable({
     router.push(`${pathname}?${params.toString()}`);
   };
 
-  const handleModerate = (jobId: string, action: 'approve' | 'reject' | 'archive') => {
+  const handleModerate = (jobId: string, action: JobStatus) => {
     startTransition(async () => {
       await moderateJobAction(jobId, action);
       router.refresh();
@@ -101,7 +100,7 @@ export function AdminJobsTable({
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-bold text-sm text-foreground">{job.title}</span>
                   <Badge variant={job.status.toLowerCase() as never}>{job.status}</Badge>
-                  {job.employer.isVerified && (
+                  {job.employer.status === 'VERIFIED' && (
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md">
                       <ShieldCheck className="h-2.5 w-2.5" /> Verified
                     </span>
@@ -130,7 +129,7 @@ export function AdminJobsTable({
                   <Button
                     size="sm"
                     variant="outline"
-                    onClick={() => handleModerate(job.id, 'approve')}
+                    onClick={() => handleModerate(job.id, 'PUBLISHED')}
                     disabled={isPending}
                     className="text-xs text-emerald-600 border-emerald-200 hover:bg-emerald-50 rounded-xl"
                   >
@@ -143,7 +142,7 @@ export function AdminJobsTable({
                   <Button
                     size="sm"
                     variant="outline"
-                    onClick={() => handleModerate(job.id, 'reject')}
+                    onClick={() => handleModerate(job.id, 'CLOSED')}
                     disabled={isPending}
                     className="text-xs text-red-600 border-red-200 hover:bg-red-50 rounded-xl"
                   >
@@ -155,7 +154,7 @@ export function AdminJobsTable({
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => handleModerate(job.id, 'archive')}
+                  onClick={() => handleModerate(job.id, 'PAUSED')}
                   disabled={isPending}
                   className="text-xs text-slate-600 border-slate-200 hover:bg-slate-50 rounded-xl"
                 >

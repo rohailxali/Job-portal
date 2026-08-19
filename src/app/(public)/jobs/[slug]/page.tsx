@@ -4,21 +4,14 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
   MapPin,
-  Building2,
   Calendar,
   Clock,
   Briefcase,
   CheckCircle2,
-  Bookmark,
-  Share2,
   ArrowLeft,
-  DollarSign,
   AlertCircle,
-  ExternalLink,
   ShieldCheck,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
   getJobBySlug,
   incrementJobView,
@@ -80,7 +73,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
   const isClosed =
     job.status !== 'PUBLISHED' ||
-    (job.closingDate && new Date(job.closingDate) < new Date());
+    (job.closingDate ? new Date(job.closingDate) < new Date() : false);
 
   const formattedSalary = job.salaryVisible
     ? formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency, job.salaryPeriod)

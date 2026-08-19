@@ -27,7 +27,7 @@ interface AdminUser {
   role: UserRole;
   status: UserStatus;
   createdAt: Date;
-  _count: { applicationsAsCandidate: number; employerProfile: number };
+  _count: { applications: number };
 }
 
 interface AdminUsersTableProps {
@@ -133,7 +133,7 @@ export function AdminUsersTable({ users, currentPage, totalPages, total }: Admin
                   <p className="text-xs text-muted-foreground truncate">{user.email}</p>
                   <p className="text-[11px] text-muted-foreground mt-0.5">
                     Joined {formatDate(user.createdAt)}
-                    {user.role === 'CANDIDATE' && ` · ${user._count.applicationsAsCandidate} applications`}
+                    {user.role === 'CANDIDATE' && ` · ${user._count.applications} applications`}
                   </p>
                 </div>
               </div>

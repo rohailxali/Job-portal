@@ -7,7 +7,7 @@ import { getEmployerProfile } from '@/server/queries/users';
 import { db } from '@/lib/db';
 import { EmployerJobsTable } from '@/components/employer/EmployerJobsTable';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, Briefcase } from 'lucide-react';
+import { PlusCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Manage Job Listings',

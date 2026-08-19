@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Avatar } from '@/components/ui/avatar';
 import { updateApplicationStatusAction } from '@/server/actions/applications';
 import { formatDate, getApplicationStatusLabel } from '@/lib/utils';
 import {
@@ -18,9 +17,6 @@ import {
   MessageSquare,
   ExternalLink,
   CheckCircle,
-  XCircle,
-  Clock,
-  Star,
   Briefcase,
 } from 'lucide-react';
 import type { ApplicationStatus } from '@prisma/client';
@@ -51,7 +47,7 @@ interface ApplicantCardProps {
         headline: string | null;
         location: string | null;
         skills: string[];
-        experiences: { title: string; company: string }[];
+        experiences: { jobTitle: string; company: string }[];
       } | null;
     };
   };
@@ -75,7 +71,11 @@ export function ApplicantCard({ application }: ApplicantCardProps) {
 
   const handleSave = () => {
     startTransition(async () => {
-      await updateApplicationStatusAction(application.id, selectedStatus, notes);
+      await updateApplicationStatusAction({
+        applicationId: application.id,
+        status: selectedStatus,
+        note: notes,
+      });
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
       router.refresh();
@@ -180,7 +180,7 @@ export function ApplicantCard({ application }: ApplicantCardProps) {
                 <div key={i} className="flex items-center gap-2 text-foreground/80">
                   <Briefcase className="h-3 w-3 text-muted-foreground" />
                   <span>
-                    {exp.title} — {exp.company}
+                    {exp.jobTitle} — {exp.company}
                   </span>
                 </div>
               ))}

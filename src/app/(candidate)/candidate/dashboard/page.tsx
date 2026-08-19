@@ -8,21 +8,15 @@ import {
   CalendarCheck,
   Bookmark,
   Sparkles,
-  ArrowRight,
   ChevronRight,
   Briefcase,
-  CheckCircle2,
-  AlertCircle,
-  User,
   Send,
 } from 'lucide-react';
 import { auth } from '@/lib/auth';
-import { db } from '@/lib/db';
 import { getCandidateDashboardStats, getCandidateProfile } from '@/server/queries/users';
 import { getApplicationsByCandidate } from '@/server/queries/applications';
 import { getFeaturedJobs } from '@/server/queries/jobs';
 import { DashboardStatCard } from '@/components/shared/DashboardStatCard';
-import { JobCard } from '@/components/shared/JobCard';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/shared/EmptyState';

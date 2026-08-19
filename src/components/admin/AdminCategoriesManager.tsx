@@ -16,7 +16,6 @@ import {
   EyeOff,
   Check,
   X,
-  Briefcase,
   AlertCircle,
 } from 'lucide-react';
 

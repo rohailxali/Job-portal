@@ -72,8 +72,7 @@ export async function getUsers(
         createdAt: true,
         _count: {
           select: {
-            applicationsAsCandidate: true,
-            employerProfile: true,
+            applications: true,
           },
         },
       },
@@ -133,7 +132,7 @@ export async function getPlatformStats() {
     db.job.count({ where: { status: 'PUBLISHED' } }),
     db.application.count(),
     db.jobCategory.count({ where: { isActive: true } }),
-    db.employer.count({ where: { isVerified: true } }),
+    db.employer.count({ where: { status: 'VERIFIED' } }),
     db.user.findMany({
       take: 5,
       orderBy: { createdAt: 'desc' },

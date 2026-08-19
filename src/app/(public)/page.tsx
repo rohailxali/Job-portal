@@ -3,16 +3,12 @@ import Link from 'next/link';
 import {
   Search,
   MapPin,
-  Briefcase,
   ArrowRight,
   ShieldCheck,
   Zap,
   LineChart,
-  Users,
-  CheckCircle2,
   Building2,
   ChevronRight,
-  Star,
   Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';

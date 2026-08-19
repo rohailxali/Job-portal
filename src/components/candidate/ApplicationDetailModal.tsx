@@ -13,11 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { ApplicationStatusTimeline } from '@/components/shared/ApplicationStatusTimeline';
 import { withdrawApplicationAction } from '@/server/actions/applications';
 import {
-  Building2,
-  MapPin,
-  Calendar,
   FileText,
-  AlertTriangle,
   Download,
   Eye,
 } from 'lucide-react';

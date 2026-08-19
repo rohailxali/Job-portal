@@ -8,8 +8,7 @@ import { getApplicationsByJob } from '@/server/queries/applications';
 import { getJobById } from '@/server/queries/jobs';
 import { ApplicantCard } from '@/components/employer/ApplicantCard';
 import { EmptyState } from '@/components/shared/EmptyState';
-import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Users, TrendingUp } from 'lucide-react';
+import { ArrowLeft, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Applicant Pipeline',

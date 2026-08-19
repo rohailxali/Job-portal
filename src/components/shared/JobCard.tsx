@@ -4,21 +4,16 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   MapPin,
-  Building2,
   Calendar,
   Bookmark,
   Briefcase,
   ChevronRight,
-  Sparkles,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import {
   formatSalary,
   formatRelativeDate,
   getEmploymentTypeLabel,
   getWorkplaceTypeLabel,
-  getExperienceLevelLabel,
 } from '@/lib/utils';
 import { toggleSaveJobAction } from '@/server/actions/applications';
 

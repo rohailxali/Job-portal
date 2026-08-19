@@ -40,7 +40,7 @@ export default async function EmployerProfilePage() {
           description: employer.description ?? '',
           location: employer.location ?? '',
           logoUrl: employer.logoUrl ?? '',
-          isVerified: employer.isVerified,
+          isVerified: employer.status === 'VERIFIED',
         }}
       />
     </div>

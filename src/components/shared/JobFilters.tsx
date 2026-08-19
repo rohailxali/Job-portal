@@ -5,21 +5,16 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Search,
   MapPin,
-  Filter,
   RotateCcw,
-  Briefcase,
-  Building2,
   SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import {
   EMPLOYMENT_TYPES,
   WORKPLACE_TYPES,
   EXPERIENCE_LEVELS,
   DATE_POSTED_OPTIONS,
-  PAKISTAN_CITIES,
 } from '@/lib/constants';
 
 interface CategoryOption {

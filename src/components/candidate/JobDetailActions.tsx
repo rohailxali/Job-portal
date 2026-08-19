@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Bookmark, Send, CheckCircle2, Lock, ArrowRight } from 'lucide-react';
+import { Bookmark, Send, CheckCircle2, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toggleSaveJobAction } from '@/server/actions/applications';
 import type { UserRole, ApplicationStatus } from '@prisma/client';

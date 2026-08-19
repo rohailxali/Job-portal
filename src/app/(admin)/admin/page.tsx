@@ -7,18 +7,14 @@ import { getPlatformStats } from '@/server/queries/users';
 import { db } from '@/lib/db';
 import { DashboardStatCard } from '@/components/shared/DashboardStatCard';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { formatDate, getApplicationStatusLabel } from '@/lib/utils';
 import {
   Users,
   Briefcase,
   Send,
   ShieldCheck,
-  TrendingUp,
-  AlertCircle,
   Activity,
   ChevronRight,
-  Building2,
   Clock,
 } from 'lucide-react';
 

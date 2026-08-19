@@ -8,17 +8,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { submitApplicationAction } from '@/server/actions/applications';
 import {
   CheckCircle2,
-  User,
   FileText,
-  MessageSquare,
-  Eye,
   ArrowRight,
   ArrowLeft,
   Upload,
   AlertCircle,
-  Building2,
-  MapPin,
-  Sparkles,
 } from 'lucide-react';
 import { MAX_FILE_SIZE_MB } from '@/lib/constants';
 
@@ -119,11 +113,11 @@ export function ApplicationWizard({ job, candidate }: ApplicationWizardProps) {
         resumeFileName: resumeFileNameToUse || undefined,
       });
 
-      if (res.success && res.data) {
+      if (!res.success) {
+        setError(res.error || 'Failed to submit application');
+      } else if (res.data) {
         setSubmittedAppId(res.data.applicationId);
         setStep(5);
-      } else {
-        setError(res.error || 'Failed to submit application');
       }
     } catch {
       setError('An unexpected error occurred');

@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Briefcase, MapPin, Mail, Phone, ExternalLink } from 'lucide-react';
+import { Briefcase, MapPin, Mail } from 'lucide-react';
 
 export function Footer() {
   return (
