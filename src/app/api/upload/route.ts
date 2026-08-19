@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { MAX_FILE_SIZE_MB, ALLOWED_RESUME_TYPES, ALLOWED_IMAGE_TYPES } from '@/lib/constants';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: Request): Promise<NextResponse> {
   try {
     const session = await auth();
