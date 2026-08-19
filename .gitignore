@@ -1,0 +1,33 @@
+# Local Solutions Job Portal
+
+node_modules
+.next
+.env
+.env.local
+.env.production
+
+# Prisma
+prisma/dev.db
+prisma/*.db
+
+# Uploads (local dev only)
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vercel
+.vercel
+
+# Testing
+coverage/
