@@ -6,6 +6,11 @@ import { Navbar } from '@/components/shared/Navbar';
 import { Footer } from '@/components/shared/Footer';
 import { APP_NAME, APP_DESCRIPTION } from '@/lib/constants';
 
+// Force all pages to render dynamically at request time.
+// Prevents Prisma from connecting to DATABASE_URL during Vercel's build step.
+export const dynamic = 'force-dynamic';
+
+
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
