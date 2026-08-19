@@ -50,7 +50,13 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth();
+  let session = null;
+  try {
+    session = await auth();
+  } catch (error) {
+    // Ignore auth errors during build phase when DB might be unavailable
+    console.warn('Auth skipped during build or DB unavailable');
+  }
 
   return (
     <html lang="en" className={inter.variable}>
